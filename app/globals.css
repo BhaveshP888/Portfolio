@@ -1,66 +1,75 @@
 /* ─── Tailwind v4 ───────────────────────────────────────────────────────── */
 @import "tailwindcss";
 
-/* ─── Design Tokens (Studio Showcase Aesthetic) ─────────────────────────── */
+/* ─── Design Tokens (Monograph Engineering Showcase) ────────────────────── */
 :root {
-  --bg:           #ffffff;
-  --surface:      #f6f6f8;
-  --surface-hover:#ececf0;
-  --border-color: rgba(0, 0, 0, 0.08);
-  --border-hover: rgba(0, 0, 0, 0.16);
-  --text:         #09090b;
-  --muted:        #52525b;
-  --muted-light:  #71717a;
-  --accent:       #10b981;
-  --accent-hover: #059669;
+  --bg:            #fafaf9;
+  --surface:       #f2f2ef;
+  --surface-raised:#ffffff;
+  --surface-hover: #e8e8e4;
+  --border-color:  rgba(17, 17, 19, 0.1);
+  --border-strong: rgba(17, 17, 19, 0.18);
+  --text:          #111113;
+  --muted:         #4b4b53;
+  --subtle:        #63636d;
+  --accent:        #047857;
+  --accent-bright: #059669;
+  --accent-soft:   rgba(4, 120, 87, 0.1);
+  --accent-contrast:#fafaf9;
+  --shadow-elevated: 0 18px 48px -20px rgba(17, 17, 19, 0.14);
+  --shadow-frame:    0 24px 60px -24px rgba(17, 17, 19, 0.22);
 
-  --glass-bg:           rgba(0, 0, 0, 0.02);
-  --glass-bg-hover:     rgba(0, 0, 0, 0.04);
-  --glass-border:       rgba(0, 0, 0, 0.07);
-  --glass-border-hover: rgba(0, 0, 0, 0.14);
-  --glass-shadow:       0 8px 30px rgba(0, 0, 0, 0.04);
+  --scrollbar-track: #f2f2ef;
+  --scrollbar-thumb: #b4b4bc;
+
+  color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg:           #08080a;
-  --surface:      #101014;
-  --surface-hover:#16161c;
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.18);
-  --text:         #f4f4f6;
-  --muted:        #8e8e9c;
-  --muted-light:  #a1a1aa;
-  --accent:       #10b981;
-  --accent-hover: #059669;
+  --bg:            #09090b;
+  --surface:       #111114;
+  --surface-raised:#16161b;
+  --surface-hover: #1d1d24;
+  --border-color:  rgba(245, 245, 244, 0.09);
+  --border-strong: rgba(245, 245, 244, 0.2);
+  --text:          #f5f5f4;
+  --muted:         #a6a6b0;
+  --subtle:        #858591;
+  --accent:        #10b981;
+  --accent-bright: #34d399;
+  --accent-soft:   rgba(16, 185, 129, 0.12);
+  --accent-contrast:#052e1e;
+  --shadow-elevated: 0 22px 54px -22px rgba(0, 0, 0, 0.72);
+  --shadow-frame:    0 28px 70px -26px rgba(0, 0, 0, 0.85);
 
-  --glass-bg:           rgba(255, 255, 255, 0.025);
-  --glass-bg-hover:     rgba(255, 255, 255, 0.045);
-  --glass-border:       rgba(255, 255, 255, 0.07);
-  --glass-border-hover: rgba(255, 255, 255, 0.16);
-  --glass-shadow:       0 12px 36px rgba(0, 0, 0, 0.45);
+  --scrollbar-track: #09090b;
+  --scrollbar-thumb: #3f3f46;
+
+  color-scheme: dark;
 }
 
 /* ─── Tailwind Theme Registration ───────────────────────────────────────── */
 @theme inline {
-  --color-bg:            var(--bg);
-  --color-surface:       var(--surface);
-  --color-surface-hover: var(--surface-hover);
-  --color-border:        var(--border-color);
-  --color-border-hover:  var(--border-hover);
-  --color-text:          var(--text);
-  --color-muted:         var(--muted);
-  --color-accent:        var(--accent);
-  --color-accent-hover:  var(--accent-hover);
-
-  --color-glass:         var(--glass-bg);
-  --color-glass-hover:   var(--glass-bg-hover);
-  --color-glass-border:  var(--glass-border);
+  --color-bg:              var(--bg);
+  --color-surface:         var(--surface);
+  --color-surface-raised:  var(--surface-raised);
+  --color-surface-hover:   var(--surface-hover);
+  --color-border:          var(--border-color);
+  --color-border-strong:   var(--border-strong);
+  --color-text:            var(--text);
+  --color-muted:           var(--muted);
+  --color-subtle:          var(--subtle);
+  --color-accent:          var(--accent);
+  --color-accent-bright:   var(--accent-bright);
+  --color-accent-soft:     var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
 
   --font-display: var(--font-display-var);
   --font-body:    var(--font-body-var);
+  --font-mono:    var(--font-mono-var);
 }
 
-/* ─── Base Reset ────────────────────────────────────────────────────────── */
+/* ─── Base & Browser Surfaces ───────────────────────────────────────────── */
 *,
 *::before,
 *::after {
@@ -74,40 +83,114 @@ html {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--accent);
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid var(--scrollbar-track);
+  }
 }
 
 body {
   font-family: var(--font-body);
-  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100dvh;
+  overflow-x: clip;
 }
 
 ::selection {
-  background-color: rgba(16, 185, 129, 0.25);
+  background-color: var(--accent-soft);
   color: var(--text);
 }
 
-/* ─── Studio Ambient Lighting (Hardware-Optimized, Zero-Cost) ────────────── */
-.studio-ambient {
+:where(a:any-link, button, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Ensure dark monochrome brand glyphs stay legible in dark mode */
+[data-theme='dark'] .tech-icon-invert {
+  filter: invert(1) brightness(1.05);
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* ─── Visually Hidden Skip Link Utility ─────────────────────────────────── */
+.skip-link {
   position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-  transform: translateZ(0); /* Promotes to dedicated GPU compositor layer */
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--text);
+  color: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transform: translateY(-180%);
+  transition: transform 0.16s ease-out;
 }
 
-/* Multi-stop radial gradients: zero CPU calculation, zero layout repaints */
-.studio-ambient-glow {
-  position: absolute;
-  inset: 0;
-  background: 
-    radial-gradient(circle 850px at 90% -10%, rgba(99, 102, 241, 0.13) 0%, rgba(139, 92, 246, 0.05) 45%, transparent 70%),
-    radial-gradient(circle 750px at 0% 90%, rgba(16, 185, 129, 0.08) 0%, rgba(56, 189, 248, 0.03) 45%, transparent 70%);
-  opacity: 1;
+.skip-link:focus-visible {
+  transform: translateY(0);
 }
 
-:root .studio-ambient-glow {
-  background: 
-    radial-gradient(circle 850px at 90% -10%, rgba(99, 102, 241, 0.06) 0%, transparent 70%),
-    radial-gradient(circle 750px at 0% 90%, rgba(16, 185, 129, 0.04) 0%, transparent 70%);
+/* ─── Native Dialog Lightbox ────────────────────────────────────────────── */
+dialog.lightbox {
+  padding: 0;
+  border: 0;
+  margin: auto;
+  background: transparent;
+  max-width: min(94vw, 1320px);
+  max-height: 92dvh;
+  color: var(--text);
+}
+
+dialog.lightbox::backdrop {
+  background-color: rgba(5, 5, 7, 0.84);
+  backdrop-filter: blur(8px);
+}
+
+/* ─── Fluid Display Type Helpers ────────────────────────────────────────── */
+.text-hero {
+  font-size: clamp(2.5rem, 1.55rem + 4vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+}
+
+.text-section {
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
