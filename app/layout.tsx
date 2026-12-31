@@ -1,27 +1,45 @@
-import type { Metadata } from "next";
-import { Syne, DM_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Geist, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import InteractiveBackground from "@/components/InteractiveBackground";
+import { MotionConfig } from "motion/react";
 import "./globals.css";
 
-const syne = Syne({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-display-var",
 });
 
-const dmSans = DM_Sans({
+const geist = Geist({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-body-var",
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono-var",
+});
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+  ],
+};
+
 export const metadata: Metadata = {
   title: "Bhavesh Patil — Full-Stack Developer",
-  description: "Full-stack developer specializing in React, Next.js, and Node.js. View my projects and get in touch.",
+  description:
+    "Full-stack developer building web applications with React, Next.js, TypeScript, and Node.js. View projects and get in touch.",
   openGraph: {
     title: "Bhavesh Patil — Full-Stack Developer",
-    description: "Full-stack developer specializing in React, Next.js, and Node.js. View my projects and get in touch.",
+    description:
+      "Full-stack developer building web applications with React, Next.js, TypeScript, and Node.js.",
     url: "https://github.com/BhaveshP888",
     siteName: "Bhavesh Patil Portfolio",
     locale: "en_US",
@@ -30,7 +48,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Bhavesh Patil — Full-Stack Developer",
-    description: "Full-stack developer specializing in React, Next.js, and Node.js. View my projects and get in touch.",
+    description:
+      "Full-stack developer building web applications with React, Next.js, TypeScript, and Node.js.",
   },
 };
 
@@ -42,23 +61,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${dmSans.variable}`}
+      className={`${bricolage.variable} ${geist.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-bg text-text antialiased min-h-screen flex justify-center pb-28 sm:pb-36 transition-colors duration-300">
-        {/*
-          THESIS: Studio Showcase developer portfolio leading with full-bleed, cinematic project artifacts and restrained typography over artificial widgets or AI clichés.
-          OWN-WORLD: Obsidian ground, subtle studio lighting, hairline glass borders, vibrant brand badges, high-contrast display type.
-          STORY: Technical recruiters instantly see verified working software, architecture depth, and direct communication access.
-          FIRST VIEWPORT: Architectural name and role statement, live availability pulse, direct email copy pill, flowing immediately into the primary featured software showcase.
-          FORM: Studio Showcase portfolio (Experience mode).
-          FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
-        */}
+      <body className="bg-bg text-text antialiased min-h-[100dvh] transition-colors duration-200">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem>
-          <InteractiveBackground />
-          <div className="relative z-10 w-full max-w-[880px] px-6 sm:px-10">
-            {children}
-          </div>
+          <MotionConfig reducedMotion="user">{children}</MotionConfig>
         </ThemeProvider>
       </body>
     </html>

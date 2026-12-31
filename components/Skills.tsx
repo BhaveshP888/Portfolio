@@ -1,55 +1,48 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
-import { siteData } from "@/lib/data";
+import { siteData, type SkillsCategory } from "@/lib/data";
 import TechIcon from "./TechIcon";
 
-const CATEGORIES = ["Frontend", "Backend", "Tools"] as const;
+const CATEGORIES = Object.keys(siteData.skills) as SkillsCategory[];
 
 export default function Skills() {
-  const reduce = useReducedMotion();
-
   return (
-    <section id="skills" className="py-16 sm:py-20 border-t border-border">
-      <div className="mb-10 sm:mb-12">
-        <h2 className="text-2xl sm:text-3xl font-bold font-display tracking-tight text-text">
-          Technical Stack
-        </h2>
-        <p className="text-muted text-sm sm:text-base mt-1.5">
-          Languages, libraries, and frameworks I use to build scalable products.
-        </p>
-      </div>
+    <section
+      id="skills"
+      className="border-b border-border py-16 sm:py-24"
+    >
+      <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-12">
+        <div className="max-w-xl mb-10 sm:mb-12 space-y-1.5">
+          <h2 className="font-display font-bold text-section text-text">
+            Tech Stack
+          </h2>
+          <p className="text-muted text-sm sm:text-base">
+            Languages, frameworks, and tools I work with day to day.
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-        {CATEGORIES.map((cat, catIdx) => (
-          <motion.div
-            key={cat}
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: 0.45,
-              delay: catIdx * 0.08,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="space-y-4"
-          >
-            <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-muted font-mono">
-              {cat}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {siteData.skills[cat].map((skill) => (
-                <div
-                  key={skill}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface border border-border text-xs sm:text-[13px] text-muted hover:text-text hover:border-border-hover transition-colors cursor-default"
-                >
-                  <TechIcon name={skill} className="w-4 h-4 shrink-0" />
-                  <span className="font-medium">{skill}</span>
-                </div>
-              ))}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-10">
+          {CATEGORIES.map((category) => (
+            <div
+              key={category}
+              className="border-t border-border-strong pt-5 space-y-4"
+            >
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-subtle">
+                {category}
+              </h3>
+
+              <ul className="space-y-2.5">
+                {siteData.skills[category].map((skill) => (
+                  <li
+                    key={skill}
+                    className="flex items-center gap-2.5 text-sm font-medium text-text/90"
+                  >
+                    <TechIcon name={skill} className="w-4 h-4 shrink-0" />
+                    <span>{skill}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </motion.div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );
