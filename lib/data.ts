@@ -30,7 +30,7 @@ export const siteData = {
   linkedin: "https://www.linkedin.com/in/bhaveshh-patil/",
   resumeUrl: "/resume", // dynamically redirects via app/resume/route.ts using RESUME_URL env
   availableForWork: true,
-  availabilityLabel: "Open to full-stack roles",
+  availabilityLabel: "Looking for Opportunities",
 
   about:
     "I'm a full-stack developer who likes turning raw ideas into working products using React, Next.js, and Node.js. I enjoy working across the whole stack — from clean, responsive interfaces to APIs, databases, and deployment — and I care about writing straightforward code that's easy to read, test, and maintain.",
